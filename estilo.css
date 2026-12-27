@@ -46,7 +46,7 @@ article h2{margin-top:3rem}
 article h2:first-child{margin-top:0}
 article p{margin-top:.9rem}
 .par{display:grid;grid-template-columns:3fr 2fr;gap:1rem;align-items:end;margin-block:2.25rem}
-.par figcaption{margin-top:.6rem}
+.par .foto{margin:0}
 
 .ajudar{padding-top:4rem;scroll-margin-top:0}
 .ajudar h2{font-size:clamp(2.125rem,7vw,3rem);font-weight:700;line-height:1.08;letter-spacing:-.02em}
