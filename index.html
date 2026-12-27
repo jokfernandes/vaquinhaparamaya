@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaquinha para a Maya</title>
+<meta name="description" content="A Maya está internada e precisa de uma cirurgia para retirar um tumor. Veja como ajudar com um Pix.">
+<!-- Tirar esta linha quando textos, fotos e chave Pix estiverem prontos -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f6f0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Vaquinha para a Maya">
+<meta property="og:description" content="A Maya está internada e precisa de uma cirurgia para retirar um tumor. Veja como ajudar com um Pix.">
+<meta property="og:url" content="https://jokfernandes.github.io/vaquinhaparamaya/">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+
+  <header class="abertura">
+    <h1>A Maya precisa de uma cirurgia</h1>
+    <p class="resumo">Ela está internada por causa de um tumor que precisa ser retirado. Qualquer valor ajuda.</p>
+    <a class="atalho" href="#ajudar">Ir para a chave Pix</a>
+  </header>
+
+  <!-- FOTO 1: trocar a div por <img src="fotos/maya-1.jpg" alt="..." width="" height=""> -->
+  <figure class="foto foto-principal">
+    <div class="vazio">Foto principal da Maya</div>
+  </figure>
+
+  <article>
+    <h2>Quem é a Maya</h2>
+    <p class="falta">Texto de apresentação: idade, jeito dela, como chegou à família.</p>
+
+    <h2>O que aconteceu</h2>
+    <p class="falta">Primeiros sinais, ida ao veterinário e exames.</p>
+
+    <div class="par">
+      <figure class="foto"><div class="vazio alta">Foto 2</div><figcaption class="falta">Legenda</figcaption></figure>
+      <figure class="foto"><div class="vazio">Foto 3</div><figcaption class="falta">Legenda</figcaption></figure>
+    </div>
+
+    <p class="falta">Diagnóstico do tumor e internação.</p>
+
+    <h2>Como ela está agora</h2>
+    <p class="falta">Estado atual, data prevista da cirurgia e valor necessário.</p>
+  </article>
+
+  <figure class="foto foto-larga">
+    <div class="vazio larga">Foto 4</div>
+  </figure>
+
+  <section class="ajudar" id="ajudar" aria-labelledby="titulo-ajudar">
+    <h2 id="titulo-ajudar">Ajude com um Pix</h2>
+    <p>Copie a chave, abra o aplicativo do seu banco e escolha o valor.</p>
+
+    <!-- CHAVE PIX: preencher data-chave. Vazio, o botão fica desligado. -->
+    <div class="pix" id="pix" data-chave="" data-titular="">
+      <p class="chave" id="chave">A chave Pix entra aqui em breve</p>
+      <p class="titular" id="titular" hidden></p>
+      <button type="button" id="copiar" disabled>Copiar chave Pix</button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </div>
+
+    <p class="obrigado">Se não puder doar agora, compartilhar esta página também ajuda. Obrigado!</p>
+  </section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
