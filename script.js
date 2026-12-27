@@ -18,6 +18,7 @@
     var trilho = bloco.querySelector('.trilho');
     trilho.setAttribute('aria-valuenow', Math.floor(pct));
     trilho.firstElementChild.style.width = pct + '%';
+    trilho.classList.toggle('com-valor', arrecadado > 0);
     bloco.querySelector('[data-nota]').textContent =
       falta <= 0 ? 'Chegamos na meta! Atualizado em ' + dia + '.' :
       arrecadado > 0 ? 'Faltam ' + reais(falta) + '. Atualizado em ' + dia + '.' :

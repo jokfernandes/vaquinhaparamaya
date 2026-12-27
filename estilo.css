@@ -78,9 +78,11 @@ article h2 + .destaque{margin-top:1rem}
 /* Meta da vaquinha */
 .meta{max-width:32rem;margin-bottom:1.75rem}
 .meta-valores strong{font:700 2rem/1.1 var(--titulo)}
-.trilho{height:1.6rem;margin-top:.35rem;padding:.25rem;border-radius:99px;background:var(--papel);box-shadow:inset 0 0 0 2px var(--tinta-suave)}
-.trilho span{position:relative;display:block;height:100%;border-radius:99px;background:var(--coleira);overflow:hidden}
-.trilho span::after{content:"";position:absolute;inset:calc(50% - 1px) .6rem auto;border-top:2px dashed var(--costura)}
+.trilho{height:1.7rem;margin-top:.35rem;border:2px solid var(--tinta-suave);border-radius:99px;background:var(--papel);overflow:hidden}
+.trilho span{position:relative;display:block;height:100%;border-radius:0 99px 99px 0;background:var(--coleira)}
+/* valor pequeno: nunca menor que uma ponta redonda inteira */
+.trilho.com-valor span{min-width:calc(1.7rem - 4px)}
+.trilho span::after{content:"";position:absolute;inset:calc(50% - 1px) .8rem auto;border-top:2px dashed var(--costura)}
 .meta-nota{margin-top:.45rem;font-size:1.0625rem;line-height:1.4}
 
 /* Coleira com a plaquinha */
