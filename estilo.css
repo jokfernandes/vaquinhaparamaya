@@ -109,8 +109,8 @@ article h2 + .destaque{margin-top:1rem}
 .plaquinha .meta p{margin-top:0}
 .plaquinha .meta .meta-nota{margin-top:.45rem}
 .qr{display:none}
-.plaquinha .chave{margin-top:1.5rem;padding:.7rem 1rem;border-radius:.75rem;background:var(--mel-claro);font-size:1rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all}
-.plaquinha .chave.inteira{white-space:normal;overflow-wrap:anywhere;text-align:left}
+.plaquinha .rotulo{margin-top:1.4rem;font-size:1.0625rem;line-height:1.4}
+.plaquinha .chave{margin-top:.3rem;padding:.7rem .5rem;border-radius:.75rem;background:var(--mel-claro);font-size:clamp(1.0625rem,5.2vw,1.375rem);font-weight:800;line-height:1.35;overflow-wrap:anywhere;user-select:all}
 .plaquinha .botao{width:100%;margin-top:.8rem}
 .plaquinha .aviso{margin-top:.7rem;font-size:1.0625rem;font-weight:700;line-height:1.4}
 .plaquinha .aviso:empty{display:none}
@@ -133,7 +133,7 @@ article h2 + .destaque{margin-top:1rem}
   .par{margin-inline:0}
   .qr{display:block;margin-top:1.5rem}
   .qr img{display:block;margin-inline:auto;border-radius:1rem}
-  .qr + .chave{margin-top:.8rem}
+  .qr + .rotulo{margin-top:.8rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

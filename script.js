@@ -54,16 +54,15 @@
       pix.classList.remove('balanca');
       void pix.offsetWidth; // reinicia o balanço a cada cópia
       pix.classList.add('balanca');
-      botao.textContent = 'Código copiado!';
+      botao.textContent = 'Chave copiada!';
       aviso.textContent = 'Agora é só colar no app do seu banco. A Maya agradece!';
       espera = setTimeout(function () {
-        botao.textContent = 'Copiar código Pix';
+        botao.textContent = 'Copiar chave Pix';
         aviso.textContent = '';
       }, 6000);
     } else {
-      texto.classList.add('inteira');
       getSelection().selectAllChildren(texto);
-      aviso.textContent = 'A cópia automática não funcionou neste navegador. O código já está selecionado: segure nele e toque em Copiar.';
+      aviso.textContent = 'A cópia automática não funcionou neste navegador. A chave já está selecionada: segure nela e toque em Copiar.';
     }
   }
 
