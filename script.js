@@ -78,24 +78,69 @@
     }
   });
 
-  // Compartilhar: menu do celular; no computador, copia o link
+  // Compartilhar: janela com duas opções, story ou link
   var link = document.querySelector('link[rel="canonical"]').href;
   var convite = 'A Maya tem 11 anos, está internada e precisa de uma cirurgia para retirar um tumor maligno. Conheça a história dela e, se puder, ajude:';
 
+  var janela = document.getElementById('partilha');
+  var recado = document.getElementById('recado');
+  var arte = null; // arquivo do story, carregado ao abrir a janela
+
+  function copiarTexto(t) {
+    return navigator.clipboard && navigator.clipboard.writeText
+      ? navigator.clipboard.writeText(t) : Promise.reject();
+  }
+
   document.querySelectorAll('[data-compartilhar]').forEach(function (b) {
-    var recado = b.closest('.chamada, .espalhe').querySelector('.aviso-link');
     b.addEventListener('click', function () {
-      if (navigator.share) {
-        navigator.share({ title: 'Vamos ajudar a Maya a voltar para casa?', text: convite, url: link }).catch(function () {});
-        return;
+      recado.textContent = '';
+      janela.showModal();
+      if (!arte) {
+        fetch('fotos/story-maya.jpg').then(function (r) {
+          if (!r.ok) throw r.status;
+          return r.blob();
+        }).then(function (dados) {
+          arte = new File([dados], 'story-maya.jpg', { type: 'image/jpeg' });
+        }).catch(function () {}); // sem o arquivo, o botão baixa a imagem
       }
-      var copia = navigator.clipboard ? navigator.clipboard.writeText(convite + ' ' + link) : Promise.reject();
-      copia.then(function () {
-        recado.textContent = 'Mensagem e link copiados! Cole no WhatsApp ou onde quiser.';
-        setTimeout(function () { recado.textContent = ''; }, 6000);
-      }, function () {
-        recado.textContent = 'Copie e envie este link: ' + link;
-      });
+    });
+  });
+  document.getElementById('fechar-partilha').addEventListener('click', function () { janela.close(); });
+  janela.addEventListener('click', function (e) { if (e.target === janela) janela.close(); });
+
+  // Story: o celular abre a lista de apps já com a imagem. O link vai copiado,
+  // porque no Instagram ele só fica clicável pela figurinha "Link".
+  document.getElementById('postar-story').addEventListener('click', function () {
+    var copia = copiarTexto(link).then(function () { return true; }, function () { return false; });
+    var celular = matchMedia('(pointer: coarse)').matches;
+    var abre = celular && arte && navigator.canShare && navigator.canShare({ files: [arte] });
+    if (abre) {
+      navigator.share({ files: [arte] }).catch(function (e) { if (e.name !== 'AbortError') baixar(); });
+    } else {
+      baixar();
+    }
+    copia.then(function (ok) {
+      recado.textContent = (abre ? 'Escolha o Instagram e depois Stories. ' : 'Imagem baixada! Poste no seu story. ') +
+        (ok ? 'O link já está copiado: cole na figurinha Link.' : 'Na figurinha Link, use: ' + link);
+    });
+  });
+
+  function baixar() {
+    var a = document.createElement('a');
+    a.href = 'fotos/story-maya.jpg';
+    a.download = 'story-maya.jpg';
+    a.click();
+  }
+
+  document.getElementById('enviar-link').addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({ title: 'Vamos ajudar a Maya a voltar para casa?', text: convite, url: link }).catch(function () {});
+      return;
+    }
+    copiarTexto(convite + ' ' + link).then(function () {
+      recado.textContent = 'Mensagem e link copiados! Cole no WhatsApp ou onde quiser.';
+    }, function () {
+      recado.textContent = 'Copie e envie este link: ' + link;
     });
   });
 

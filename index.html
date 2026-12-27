@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://jokfernandes.github.io/vaquinhaparamaya/">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/baloo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=8">
+<link rel="stylesheet" href="estilo.css?v=9">
 </head>
 <body>
 <!--
@@ -42,9 +42,8 @@
       </div>
       <div class="acoes">
         <a class="botao" id="ir-ajudar" href="#ajudar">Quero ajudar a Maya</a>
-        <button class="botao contorno" type="button" data-compartilhar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M5 12v7.500h14V12"/></svg>Compartilhar</button>
+        <button class="botao contorno" type="button" data-compartilhar aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M5 12v7.500h14V12"/></svg>Compartilhar</button>
       </div>
-      <p class="aviso-link" role="status"></p>
     </div>
   </header>
 
@@ -121,11 +120,18 @@
   <div class="espalhe">
     <h2>Não pode doar agora? Tudo bem!</h2>
     <p>Mandar a história da Maya para alguém também ajuda muito. Obrigado de coração.</p>
-    <button class="botao contorno" type="button" data-compartilhar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M5 12v7.500h14V12"/></svg>Compartilhar a história</button>
-    <p class="aviso-link" role="status"></p>
+    <button class="botao contorno" type="button" data-compartilhar aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M5 12v7.500h14V12"/></svg>Compartilhar a história</button>
   </div>
 </section>
 <a class="botao fixo" id="fixo" href="#ajudar" tabindex="-1" aria-hidden="true">Ajudar com um Pix</a>
-<script src="script.js?v=8"></script>
+<dialog class="partilha" id="partilha" aria-labelledby="titulo-partilha">
+  <button class="fechar" type="button" id="fechar-partilha" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="titulo-partilha">Espalhe a história da Maya</h2>
+  <img src="fotos/story-maya.jpg" width="1080" height="1920" loading="lazy" alt="Arte para story com a foto da Maya e o pedido de ajuda com um Pix">
+  <button class="botao" type="button" id="postar-story">Postar no story</button>
+  <button class="botao contorno" type="button" id="enviar-link">Enviar o link</button>
+  <p class="recado" id="recado" role="status"></p>
+</dialog>
+<script src="script.js?v=9"></script>
 </body>
 </html>
