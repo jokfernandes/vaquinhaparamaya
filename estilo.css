@@ -1,71 +1,86 @@
-@font-face{font-family:Gabarito;src:url(fontes/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:Atkinson;src:url(fontes/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Baloo;src:url(fontes/baloo.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Nunito;src:url(fontes/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 
 :root{
-  --bg:#f8f6f0;
-  --superficie:#ebe8de;
-  --tinta:#24231f;
-  --tinta-suave:#625f56;
-  --acento:#2344b8;
-  --acento-forte:#1a3490;
-  --acento-tinta:#fff;
-  --coluna:38rem;
-  --raio:10px;
+  --bg:#fbf8f2;
+  --papel:#fff;
+  --vazio:#f3e6d3;
+  --tinta:#3b2820;
+  --tinta-suave:#725a4d;
+  --coleira:#b02e4c;
+  --coleira-forte:#92233d;
+  --coleira-tinta:#fff;
+  --costura:#e9a3b2;
+  --mel:#f7cb68;
+  --mel-claro:#fce4a8;
+  --metal:#a98a5b;
+  --sombra:0 1px 2px rgb(90 55 30/.12),0 12px 28px -10px rgb(90 55 30/.22);
+  --titulo:Baloo,"Trebuchet MS",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tinta);font:400 1.1875rem/1.65 Atkinson,system-ui,sans-serif}
-main{padding:clamp(2.5rem,8vw,5.5rem) 1.25rem 4rem}
-main>*{max-width:var(--coluna);margin-inline:auto}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--tinta);font:450 1.1875rem/1.65 Nunito,system-ui,sans-serif}
+main{padding:clamp(2rem,6vw,4.5rem) 1.25rem 0;max-width:68rem;margin-inline:auto}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--titulo);font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.625rem,6vw,4.125rem);line-height:1.04;letter-spacing:-.02em}
+h2{font-size:1.9375rem;line-height:1.2;letter-spacing:-.005em}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
 
-h1,h2{font-family:Gabarito,system-ui,sans-serif;text-wrap:balance;margin:0}
-h1{font-size:clamp(2.75rem,10vw,4.75rem);font-weight:700;line-height:1.02;letter-spacing:-.025em}
-h2{font-size:1.75rem;font-weight:650;line-height:1.2;letter-spacing:-.01em}
-p{margin:0;text-wrap:pretty}
-a{color:var(--acento);text-underline-offset:.2em;text-decoration-thickness:.08em}
-:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:4px}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:3.75rem;padding:.7rem 2rem .6rem;border:0;border-radius:99px;background:var(--coleira);color:var(--coleira-tinta);font:700 1.3125rem/1.2 var(--titulo);text-align:center;text-decoration:none;cursor:pointer;transition:transform 120ms cubic-bezier(.2,.8,.2,1)}
+.botao:hover{background:var(--coleira-forte)}
+.botao:active{transform:scale(.97)}
+.botao:disabled{background:var(--mel-claro);color:var(--tinta-suave);cursor:not-allowed;transform:none}
 
-.abertura{max-width:52rem}
-.resumo{font-size:1.375rem;line-height:1.5;max-width:32rem;margin-top:1.25rem}
-.atalho{display:inline-block;padding:.75rem 0;margin-top:.5rem;font-weight:600}
+.abertura{display:grid;gap:2.75rem}
+.resumo{font-size:1.3125rem;line-height:1.55;max-width:30rem;margin:1.1rem 0 1.75rem}
 
-.foto{margin-block:0}
-.foto img,.vazio{display:block;width:100%;height:auto;border-radius:var(--raio)}
-.foto-principal,.foto-larga{max-width:52rem}
-.foto-principal{margin-top:2rem}
-figcaption{font-size:1rem;line-height:1.45;color:var(--tinta-suave);margin-top:.6rem}
-
-/* Só enquanto não há conteúdo */
-.vazio{display:grid;place-items:center;aspect-ratio:4/3;background:var(--superficie);color:var(--tinta-suave);font-size:1rem}
+/* Fotos de álbum */
+.foto{padding:.7rem;background:var(--papel);border-radius:1.25rem;box-shadow:var(--sombra)}
+.foto img,.vazio{display:block;width:100%;height:auto;border-radius:.75rem}
+.abertura .foto{transform:rotate(1.5deg)}
+figcaption{padding:.6rem .4rem .1rem;font-size:1.0625rem;line-height:1.4;color:var(--tinta-suave)}
+.vazio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:.5rem;aspect-ratio:1;background:var(--vazio);color:var(--tinta-suave);font-size:1rem;line-height:1.3;text-align:center}
+.vazio svg{width:clamp(2rem,24%,4.5rem);fill:var(--mel)}
 .vazio.alta{aspect-ratio:4/5}
-.vazio.larga{aspect-ratio:16/9}
-.falta{color:var(--tinta-suave);font-style:italic}
+.vazio.deitada{aspect-ratio:16/10}
+.falta{color:var(--tinta-suave)}
 
-article{padding-block:3.5rem}
-article h2{margin-top:3rem}
+article{max-width:36rem;margin-inline:auto;padding-block:clamp(4rem,9vw,6rem) 4rem}
+article h2{margin-top:3.25rem}
 article h2:first-child{margin-top:0}
-article p{margin-top:.9rem}
-.par{display:grid;grid-template-columns:3fr 2fr;gap:1rem;align-items:end;margin-block:2.25rem}
-.par .foto{margin:0}
+article p{margin-top:.6rem}
+.par{display:grid;grid-template-columns:6fr 5fr;align-items:center;margin-block:2.75rem}
+.par .foto:first-child{transform:rotate(-2.5deg)}
+.par .foto:last-child{transform:rotate(2deg) translate(-.5rem,1.75rem)}
+.par + h2{margin-top:5rem}
+.larga{max-width:46rem;margin-inline:auto;transform:rotate(-.8deg)}
 
-.ajudar{padding-top:4rem;scroll-margin-top:0}
-.ajudar h2{font-size:clamp(2.125rem,7vw,3rem);font-weight:700;line-height:1.08;letter-spacing:-.02em}
-.ajudar>p{margin-top:.75rem}
-.pix{margin-top:1.75rem}
-.chave{font-size:1.3125rem;font-weight:650;line-height:1.4;overflow-wrap:anywhere;user-select:all}
-.titular{color:var(--tinta-suave);font-size:1.0625rem}
-button{width:100%;min-height:4rem;margin-top:1rem;padding:.9rem 1.5rem;border:0;border-radius:var(--raio);background:var(--acento);color:var(--acento-tinta);font:650 1.3125rem/1.2 Gabarito,system-ui,sans-serif;cursor:pointer;transition:transform 120ms cubic-bezier(.2,.8,.2,1)}
-button:hover{background:var(--acento-forte)}
-button:active{transform:scale(.985)}
-button:disabled{background:var(--superficie);color:var(--tinta-suave);cursor:not-allowed;transform:none}
-.aviso{min-height:1.65em;margin-top:.6rem;font-size:1.0625rem}
-.ajudar .obrigado{margin-top:1.25rem;color:var(--tinta-suave)}
+/* Coleira com a plaquinha */
+.ajudar{padding:4.5rem 0 4.5rem;text-align:center}
+.coleira{display:block;width:100%;height:120px;overflow:visible}
+.coleira path{fill:none;vector-effect:non-scaling-stroke}
+.fita{stroke:var(--coleira);stroke-width:34}
+.costura{stroke:var(--costura);stroke-width:2;stroke-dasharray:9 7}
+.plaquinha{position:relative;width:min(31rem,100% - 2.5rem);margin:14px auto 0;padding:3.5rem clamp(1.25rem,6vw,2.75rem) 1.25rem;background:var(--mel);border-radius:3.25rem;box-shadow:var(--sombra);transform-origin:50% -40px}
+.argola{position:absolute;left:50%;top:-50px;width:46px;height:84px;margin-left:-23px;border:7px solid var(--metal);border-radius:99px}
+.plaquinha h2{font-size:clamp(2rem,7vw,2.5rem);line-height:1.08;letter-spacing:-.015em}
+.plaquinha p{margin-top:.7rem}
+.plaquinha .chave{margin-top:1.4rem;font-size:1.375rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere;user-select:all}
+.plaquinha .titular{margin-top:.15rem;font-size:1.0625rem}
+.plaquinha .botao{width:100%;margin-top:1.1rem}
+.plaquinha .aviso{min-height:1.5em;margin-top:.7rem;font-size:1.0625rem;font-weight:600;line-height:1.5}
+.obrigado{max-width:29rem;margin:2.5rem auto 0;padding-inline:1.25rem}
+.balanca{animation:balanca 1.100s ease-in-out}
+@keyframes balanca{15%{transform:rotate(3deg)}40%{transform:rotate(-2.200deg)}62%{transform:rotate(1.300deg)}82%{transform:rotate(-.6deg)}}
 
 @media (min-width:861px){
-  .par{width:52rem;margin-inline:calc((var(--coluna) - 52rem)/2)}
-  .foto-principal{margin-top:3rem}
+  .abertura{grid-template-columns:1.150fr 1fr;align-items:center;gap:4.5rem}
+  .par{margin-inline:-3rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  button{transition:none}
+  .botao{transition:none}
+  .balanca{animation:none}
 }

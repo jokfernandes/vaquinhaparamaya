@@ -4,71 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vaquinha para a Maya</title>
-<meta name="description" content="A Maya está internada e precisa de uma cirurgia para retirar um tumor. Veja como ajudar com um Pix.">
+<meta name="description" content="A Maya está internada e precisa de uma cirurgia para retirar um tumor. Venha conhecer a história dela e ajudar com um Pix.">
 <!-- Tirar esta linha quando textos, fotos e chave Pix estiverem prontos -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f8f6f0">
+<meta name="theme-color" content="#fbf8f2">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Vaquinha para a Maya">
-<meta property="og:description" content="A Maya está internada e precisa de uma cirurgia para retirar um tumor. Veja como ajudar com um Pix.">
+<meta property="og:title" content="Vamos ajudar a Maya a voltar para casa?">
+<meta property="og:description" content="A Maya está internada e precisa de uma cirurgia para retirar um tumor. Venha conhecer a história dela e ajudar com um Pix.">
 <meta property="og:url" content="https://jokfernandes.github.io/vaquinhaparamaya/">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="preload" href="fontes/baloo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
-<main>
+<svg width="0" height="0" hidden aria-hidden="true"><symbol id="pata" viewBox="0 0 32 32"><ellipse cx="6.500" cy="15" rx="3" ry="4"/><ellipse cx="12.300" cy="8.500" rx="3.100" ry="4.200"/><ellipse cx="19.700" cy="8.500" rx="3.100" ry="4.200"/><ellipse cx="25.500" cy="15" rx="3" ry="4"/><path d="M16 15.500c-4.500 0-8 4.500-8 8 0 2.500 1.900 3.800 4 3.800 1.600 0 2.500-.7 4-.7s2.400.7 4 .7c2.100 0 4-1.300 4-3.800 0-3.500-3.500-8-8-8z"/></symbol></svg>
 
+<main>
   <header class="abertura">
-    <h1>A Maya precisa de uma cirurgia</h1>
-    <p class="resumo">Ela está internada por causa de um tumor que precisa ser retirado. Qualquer valor ajuda.</p>
-    <a class="atalho" href="#ajudar">Ir para a chave Pix</a>
+    <div>
+      <h1>Vamos ajudar a Maya a voltar para casa?</h1>
+      <p class="resumo">Essa cachorrinha está internada e precisa de uma cirurgia para retirar um tumor. Qualquer valor já é um carinho enorme.</p>
+      <a class="botao" href="#ajudar">Quero ajudar a Maya</a>
+    </div>
+    <!-- FOTO 1: trocar a div "vazio" por <img src="fotos/maya-1.jpg" alt="..." width="" height=""> -->
+    <figure class="foto">
+      <div class="vazio"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#pata"/></svg><span>A foto da Maya chega em breve</span></div>
+    </figure>
   </header>
 
-  <!-- FOTO 1: trocar a div por <img src="fotos/maya-1.jpg" alt="..." width="" height=""> -->
-  <figure class="foto foto-principal">
-    <div class="vazio">Foto principal da Maya</div>
-  </figure>
-
+  <!-- TEXTOS: trocar cada <p class="falta"> pelo texto final em <p> -->
   <article>
-    <h2>Quem é a Maya</h2>
-    <p class="falta">Texto de apresentação: idade, jeito dela, como chegou à família.</p>
+    <h2>Conheça a Maya</h2>
+    <p class="falta">Logo mais a gente te apresenta o jeitinho dela por aqui.</p>
 
-    <h2>O que aconteceu</h2>
-    <p class="falta">Primeiros sinais, ida ao veterinário e exames.</p>
+    <h2>O que aconteceu com ela</h2>
+    <p class="falta">Estamos escrevendo essa parte com calma, para contar tudo direitinho.</p>
 
+    <!-- FOTOS 2 e 3. Legenda opcional: <figcaption>...</figcaption> depois da imagem -->
     <div class="par">
-      <figure class="foto"><div class="vazio alta">Foto 2</div><figcaption class="falta">Legenda</figcaption></figure>
-      <figure class="foto"><div class="vazio">Foto 3</div><figcaption class="falta">Legenda</figcaption></figure>
+      <figure class="foto"><div class="vazio alta"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#pata"/></svg><span>Foto em breve</span></div></figure>
+      <figure class="foto"><div class="vazio "><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#pata"/></svg><span>Foto em breve</span></div></figure>
     </div>
-
-    <p class="falta">Diagnóstico do tumor e internação.</p>
 
     <h2>Como ela está agora</h2>
-    <p class="falta">Estado atual, data prevista da cirurgia e valor necessário.</p>
+    <p class="falta">A Maya está internada, esperando a cirurgia. As próximas notícias vão aparecer aqui.</p>
   </article>
 
-  <figure class="foto foto-larga">
-    <div class="vazio larga">Foto 4</div>
+  <!-- FOTO 4 -->
+  <figure class="foto larga">
+    <div class="vazio deitada"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#pata"/></svg><span>Foto em breve</span></div>
   </figure>
-
-  <section class="ajudar" id="ajudar" aria-labelledby="titulo-ajudar">
-    <h2 id="titulo-ajudar">Ajude com um Pix</h2>
-    <p>Copie a chave, abra o aplicativo do seu banco e escolha o valor.</p>
-
-    <!-- CHAVE PIX: preencher data-chave. Vazio, o botão fica desligado. -->
-    <div class="pix" id="pix" data-chave="" data-titular="">
-      <p class="chave" id="chave">A chave Pix entra aqui em breve</p>
-      <p class="titular" id="titular" hidden></p>
-      <button type="button" id="copiar" disabled>Copiar chave Pix</button>
-      <p class="aviso" id="aviso" role="status"></p>
-    </div>
-
-    <p class="obrigado">Se não puder doar agora, compartilhar esta página também ajuda. Obrigado!</p>
-  </section>
-
 </main>
-<script src="script.js"></script>
+
+<section class="ajudar" id="ajudar" aria-labelledby="titulo-ajudar">
+  <svg class="coleira" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path class="fita" d="M-20 20Q600 140 1220 20"/>
+    <path class="costura" d="M-20 20Q600 140 1220 20"/>
+  </svg>
+
+  <!-- CHAVE PIX: preencher data-chave e data-titular. Vazio, o botão fica desligado. -->
+  <div class="plaquinha" id="pix" data-chave="" data-titular="">
+    <span class="argola" aria-hidden="true"></span>
+    <h2 id="titulo-ajudar">Ajude a Maya com um Pix</h2>
+    <p>Copie a chave e cole no aplicativo do seu banco. O valor é você quem escolhe.</p>
+    <p class="chave" id="chave">A chave Pix chega em breve</p>
+    <p class="titular" id="titular" hidden></p>
+    <button class="botao" type="button" id="copiar" disabled>Copiar chave Pix</button>
+    <p class="aviso" id="aviso" role="status"></p>
+  </div>
+
+  <p class="obrigado">Não pode doar agora? Tudo bem! Mandar esta página para alguém também ajuda muito. Obrigado de coração.</p>
+</section>
+<script src="script.js?v=2"></script>
 </body>
 </html>
