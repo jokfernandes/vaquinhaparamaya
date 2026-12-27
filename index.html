@@ -4,21 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vaquinha para a Maya</title>
-<meta name="description" content="A Maya está internada e precisa de uma cirurgia para retirar um tumor. Venha conhecer a história dela e ajudar com um Pix.">
+<meta name="description" content="A Maya tem 11 anos, está internada em Caxias do Sul e precisa de uma cirurgia para retirar um tumor maligno. Conheça a história dela e ajude com um Pix.">
 <meta name="theme-color" content="#fbf8f2">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Vamos ajudar a Maya a voltar para casa?">
-<meta property="og:description" content="A Maya está internada e precisa de uma cirurgia para retirar um tumor. Venha conhecer a história dela e ajudar com um Pix.">
-<meta property="og:image" content="https://jokfernandes.github.io/vaquinhaparamaya/fotos/compartilhar.jpg">
+<meta property="og:description" content="A Maya tem 11 anos, está internada em Caxias do Sul e precisa de uma cirurgia para retirar um tumor maligno. Conheça a história dela e ajude com um Pix.">
+<meta property="og:image" content="https://jokfernandes.github.io/vaquinhaparamaya/fotos/previa-link.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Maya, uma cachorrinha branca de pelo cacheado, com um lenço rosa no pescoço">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Vaquinha para a Maya">
+<link rel="canonical" href="https://jokfernandes.github.io/vaquinhaparamaya/">
 <meta property="og:url" content="https://jokfernandes.github.io/vaquinhaparamaya/">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/baloo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <!--
@@ -27,32 +29,33 @@
 -->
 <main id="vaquinha" data-arrecadado="0" data-meta="3500" data-atualizado="2026-12-26">
   <header class="abertura">
-    <div>
-      <h1>Vamos ajudar a Maya a voltar para casa?</h1>
-      <p class="resumo">Ela está internada e precisa de uma cirurgia para retirar um tumor. Qualquer valor já é um carinho enorme.</p>
+    <h1>Vamos ajudar a Maya a voltar para casa?</h1>
+    <figure class="foto">
+      <img src="fotos/maya.jpg" width="1000" height="1150" alt="Maya sentada na varanda, de perfil, lambendo o focinho, com um lenço rosa no pescoço" fetchpriority="high">
+    </figure>
+    <div class="chamada">
+      <p class="resumo">Ela está internada e precisa de uma cirurgia para retirar um tumor maligno. Qualquer valor já é um carinho enorme.</p>
       <div class="meta " data-meta>
         <p class="meta-valores"><strong data-arrecadado>R$ 0</strong> <span>de <span data-total>R$ 3.500</span></span></p>
         <div class="trilho" role="progressbar" aria-label="Quanto já arrecadamos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
         <p class="meta-nota" data-nota></p>
       </div>
-      <a class="botao" href="#ajudar">Quero ajudar a Maya</a>
+      <div class="acoes">
+        <a class="botao" id="ir-ajudar" href="#ajudar">Quero ajudar a Maya</a>
+        <button class="botao contorno" type="button" data-compartilhar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M5 12v7.500h14V12"/></svg>Compartilhar</button>
+      </div>
+      <p class="aviso-link" role="status"></p>
     </div>
-    <figure class="foto">
-      <img src="fotos/maya.jpg" width="1000" height="1150" alt="Maya sentada na varanda, de perfil, lambendo o focinho, com um lenço rosa no pescoço" fetchpriority="high">
-    </figure>
   </header>
 
   <article>
     <h2>Conheça a Maya</h2>
-    <p>A Maya tem 11 anos e precisa de ajuda. Quando tinha cerca de 5 anos, precisou passar por uma cirurgia para retirar um tumor mamário, junto com a castração. Esse tumor cresceu porque o antigo dono, infelizmente, dava doses de anticoncepcional injetável a ela.</p>
-    <div class="destaques">
-      <p class="destaque"><strong>11 anos</strong> é a idade da Maya hoje</p>
-      <p class="destaque"><strong>5 anos</strong> era mais ou menos a idade dela na primeira cirurgia</p>
-    </div>
+    <p class="destaque">A Maya tem <strong>11 anos</strong> e precisa de ajuda.</p>
+    <p>Quando tinha cerca de 5 anos, precisou passar por uma cirurgia para retirar um tumor mamário, junto com a castração. Esse tumor cresceu porque o antigo dono, infelizmente, dava doses de anticoncepcional injetável a ela.</p>
 
     <h2>O que aconteceu com ela</h2>
-    <p>Agora, os tumores voltaram. Fizemos exames e, até então, tudo estava controlado. Mas no começo de dezembro a Maya começou a dar sinais de que algo não ia bem, perdeu o apetite, deixou de ir passear e de interagir como antes. No fim de semana do dia 24/12/2026, o nódulo estourou e ela sangrou bastante.</p>
-    <p class="destaque data"><strong>24/12/2026</strong> o nódulo estourou e a Maya sangrou bastante</p>
+    <p>Agora, os tumores voltaram. Fizemos exames e, até então, tudo estava controlado. Mas no começo de dezembro a Maya começou a dar sinais de que algo não ia bem, perdeu o apetite, deixou de ir passear e de interagir como antes.</p>
+    <p class="destaque data">No fim de semana do dia <strong>24/12/2026</strong> o nódulo estourou e ela sangrou bastante.</p>
     <figure class="foto ferida">
       <img src="fotos/tumor.jpg" width="1200" height="675" loading="lazy" alt="Barriga da Maya com o nódulo inchado e a pele arroxeada">
       <figcaption>O nódulo que precisa ser retirado.</figcaption>
@@ -72,8 +75,8 @@
     </div>
 
     <h2>Por que criamos a vaquinha</h2>
-    <p>O custo total dos procedimentos ficou em R$ 3.500,00. Por isso, criamos esta vaquinha para pedir a ajuda de quem puder. Cada contribuição, do tamanho que for, nos ajuda a dar à Maya a chance de continuar conosco por mais tempo. 🤍</p>
-    <p class="destaque valor"><strong>R$ 3.500,00</strong> é a nossa meta para cuidar da Maya</p>
+    <p class="destaque valor">O custo total dos procedimentos ficou em <strong>R$ 3.500,00</strong></p>
+    <p>Por isso, criamos esta vaquinha para pedir a ajuda de quem puder. Cada contribuição, do tamanho que for, nos ajuda a dar à Maya a chance de continuar conosco por mais tempo. 🤍</p>
   </article>
 </main>
 
@@ -101,12 +104,18 @@
     <ol class="passos">
       <li>Abra o app do seu banco e escolha <b>Pix Copia e Cola</b>.</li>
       <li>Cole o código e coloque o valor que quiser.</li>
-      <li>Confira se aparece o nome <b>Nayana de Gois Ribeiro</b> e confirme.</li>
+      <li>Confira se aparece o nome <b>Nayana de Gois Ribeiro</b> e confirme. O dinheiro vai para o cofrinho da vaquinha no PicPay.</li>
     </ol>
   </div>
 
-  <p class="obrigado">O dinheiro vai para o cofrinho da vaquinha no PicPay. Não pode doar agora? Tudo bem! Mandar esta página para alguém também ajuda muito. Obrigado de coração.</p>
+  <div class="espalhe">
+    <h2>Não pode doar agora? Tudo bem!</h2>
+    <p>Mandar a história da Maya para alguém também ajuda muito. Obrigado de coração.</p>
+    <button class="botao contorno" type="button" data-compartilhar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M5 12v7.500h14V12"/></svg>Compartilhar a história</button>
+    <p class="aviso-link" role="status"></p>
+  </div>
 </section>
-<script src="script.js?v=3"></script>
+<a class="botao fixo" id="fixo" href="#ajudar" tabindex="-1" aria-hidden="true">Ajudar com um Pix</a>
+<script src="script.js?v=4"></script>
 </body>
 </html>

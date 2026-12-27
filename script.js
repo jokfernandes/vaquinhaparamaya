@@ -76,4 +76,45 @@
       mostrar(copiarAntigo());
     }
   });
+
+  // Compartilhar: menu do celular; no computador, copia o link
+  var link = document.querySelector('link[rel="canonical"]').href;
+  var convite = 'A Maya tem 11 anos, está internada e precisa de uma cirurgia para retirar um tumor maligno. Conheça a história dela e, se puder, ajude:';
+
+  document.querySelectorAll('[data-compartilhar]').forEach(function (b) {
+    var recado = b.closest('.chamada, .espalhe').querySelector('.aviso-link');
+    b.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: 'Vamos ajudar a Maya a voltar para casa?', text: convite, url: link }).catch(function () {});
+        return;
+      }
+      var copia = navigator.clipboard ? navigator.clipboard.writeText(convite + ' ' + link) : Promise.reject();
+      copia.then(function () {
+        recado.textContent = 'Mensagem e link copiados! Cole no WhatsApp ou onde quiser.';
+        setTimeout(function () { recado.textContent = ''; }, 6000);
+      }, function () {
+        recado.textContent = 'Copie e envie este link: ' + link;
+      });
+    });
+  });
+
+  // Botão fixo no celular: some no topo e quando o Pix está na tela
+  var fixo = document.getElementById('fixo');
+  if ('IntersectionObserver' in window) {
+    var visiveis = new Set([1]);
+    var olho = new IntersectionObserver(function (itens) {
+      visiveis.delete(1);
+      itens.forEach(function (i) {
+        // passar do Pix também conta: não faz sentido voltar a pedir
+        if (i.isIntersecting || i.boundingClientRect.top > 0 && i.target.id === 'ir-ajudar') visiveis.add(i.target);
+        else visiveis.delete(i.target);
+      });
+      var mostra = !visiveis.size;
+      fixo.classList.toggle('visivel', mostra);
+      fixo.tabIndex = mostra ? 0 : -1;
+      fixo.setAttribute('aria-hidden', String(!mostra));
+    });
+    olho.observe(document.getElementById('ir-ajudar'));
+    olho.observe(document.getElementById('ajudar'));
+  }
 })();
