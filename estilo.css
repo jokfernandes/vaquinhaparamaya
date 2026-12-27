@@ -19,12 +19,13 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip;background:var(--bg);color:var(--tinta);font:450 1.1875rem/1.65 Nunito,system-ui,sans-serif}
-main{padding:clamp(2rem,6vw,4.5rem) 1.25rem 0;max-width:68rem;margin-inline:auto}
+main{padding:clamp(2rem,6vw,4.5rem) clamp(1rem,4.5vw,1.25rem) 0;max-width:68rem;margin-inline:auto}
 h1,h2,p,figure{margin:0}
 h1,h2{font-family:var(--titulo);font-weight:700;text-wrap:balance}
 h1{font-size:clamp(2.625rem,6vw,4.125rem);line-height:1.04;letter-spacing:-.02em}
 h2{font-size:1.9375rem;line-height:1.2;letter-spacing:-.005em}
 p{text-wrap:pretty}
+.caixa p:not(.destaque),.resumo{text-wrap:wrap}
 :focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
 
 .botao{display:inline-flex;align-items:center;justify-content:center;min-height:3.75rem;padding:.7rem 2rem .6rem;border:0;border-radius:99px;background:var(--coleira);color:var(--coleira-tinta);font:700 1.3125rem/1.2 var(--titulo);text-align:center;text-decoration:none;cursor:pointer;transition:transform 120ms cubic-bezier(.2,.8,.2,1)}
@@ -43,7 +44,7 @@ p{text-wrap:pretty}
 .aviso-link{font-weight:700;font-size:1.0625rem;line-height:1.4;margin-top:.8rem;overflow-wrap:anywhere}
 .aviso-link:empty{display:none}
 .abertura .foto img{aspect-ratio:1/.86;object-fit:cover;object-position:50% 45%}
-.resumo{font-size:1.3125rem;line-height:1.55;max-width:32rem;margin:0 0 1.5rem}
+.resumo{font-size:clamp(1.125rem,4.800vw,1.3125rem);line-height:1.55;max-width:32rem;margin:0 0 1.5rem}
 
 /* Fotos de álbum */
 .foto{padding:.7rem;background:var(--papel);border-radius:1.25rem;box-shadow:var(--sombra)}
@@ -51,25 +52,27 @@ p{text-wrap:pretty}
 .abertura .foto{transform:rotate(1.5deg)}
 figcaption{padding:.6rem .4rem .1rem;font-size:1.0625rem;line-height:1.4;color:var(--tinta-suave)}
 
-article{max-width:36rem;margin-inline:auto;padding-block:clamp(4rem,9vw,6rem) 4rem}
-article h2{margin-top:3.25rem}
-article h2:first-child{margin-top:0}
+article{max-width:42rem;margin-inline:auto;padding-block:clamp(4rem,9vw,6rem) 4rem}
 article p{margin-top:.6rem}
-article p:not(.destaque),.resumo{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+article p:not(.destaque),.resumo{text-align:justify;hyphens:manual;-webkit-hyphens:manual;word-spacing:-.03em}
+/* hifenização: os &shy; no HTML valem em qualquer navegador */
+.caixa{padding:clamp(1.35rem,5vw,2.5rem) clamp(1.15rem,5vw,2.75rem) clamp(1.5rem,5vw,2.6rem);background:var(--papel);border-radius:1.5rem;box-shadow:var(--sombra)}
+.caixa + .caixa{margin-top:2rem}
+.caixa p:not(.destaque){font-size:clamp(1.0625rem,4.500vw,1.1875rem)}
 article .destaque + p{margin-top:1.5rem}
 .par{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-block:2.75rem}
 .par .foto:first-child{transform:rotate(-2.5deg)}
 .par .foto:last-child{transform:rotate(2deg) translate(-.5rem,1.75rem)}
-.par + h2{margin-top:5rem}
-.ferida{margin-top:2.25rem;transform:rotate(-1deg)}
+.par + .caixa{margin-top:4.5rem}
+.ferida{max-width:36rem;margin:2.5rem auto;transform:rotate(-1deg)}
 
 /* Destaques da história */
 .destaque{padding:1.1rem 1.5rem 1.15rem;border-radius:1.25rem;background:var(--coleira);color:var(--coleira-tinta);font-weight:600;line-height:1.35}
 .destaque strong{display:block;margin-block:.1rem;font:700 clamp(2.75rem,12vw,3.75rem)/1.05 var(--titulo);letter-spacing:-.015em;white-space:nowrap}
 article .destaque{margin-top:1.75rem;font-size:1.25rem}
 article h2 + .destaque{margin-top:1rem}
-.destaque.valor{margin-top:2rem;padding-block:1.75rem;text-align:center;font-size:1.25rem}
-.destaque.valor strong{font-size:clamp(3rem,14vw,4.75rem);line-height:1.05}
+.destaque.valor{padding-inline:.75rem;margin-top:2rem;padding-block:1.75rem;text-align:center;font-size:1.25rem}
+.destaque.valor strong{font-size:clamp(2.25rem,11.500vw,4.75rem);line-height:1.05}
 
 /* Meta da vaquinha */
 .meta{max-width:32rem;margin-bottom:1.75rem}
@@ -114,7 +117,7 @@ article h2 + .destaque{margin-top:1rem}
   .abertura .foto img{aspect-ratio:auto}
   .acoes .botao{flex:none}
   .fixo{display:none}
-  .par{margin-inline:-3rem}
+  .par{margin-inline:0}
   .qr{display:block;margin-top:1.5rem}
   .qr img{display:block;margin-inline:auto;border-radius:1rem}
   .qr + .chave{margin-top:.8rem}

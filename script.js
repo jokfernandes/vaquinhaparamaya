@@ -117,4 +117,41 @@
     olho.observe(document.getElementById('ir-ajudar'));
     olho.observe(document.getElementById('ajudar'));
   }
+
+  // Texto justificado sem buracos: testa variações mínimas de espaço entre letras
+  // em cada parágrafo e fica com a que deixa a linha mais aberta menos aberta.
+  var paragrafos = document.querySelectorAll('.caixa p:not(.destaque), .resumo');
+  var AJUSTES = [0, .004, -.004, .008, -.008, .012, -.012, .016, -.016, .02, -.02, .025, .03];
+
+  function maiorEspaco(p) {
+    var no = p.firstChild, t = no.data, r = document.createRange(), maior = 0;
+    for (var i = t.indexOf(' '); i > -1; i = t.indexOf(' ', i + 1)) {
+      r.setStart(no, i);
+      r.setEnd(no, i + 1);
+      maior = Math.max(maior, r.getBoundingClientRect().width);
+    }
+    return maior / parseFloat(getComputedStyle(p).fontSize);
+  }
+
+  function ajustarTexto() {
+    paragrafos.forEach(function (p) {
+      var melhor = 0, menor = Infinity;
+      AJUSTES.forEach(function (a) {
+        p.style.letterSpacing = a + 'em';
+        var nota = maiorEspaco(p) + Math.abs(a) * 2; // prefere mexer pouco
+        if (nota < menor) { menor = nota; melhor = a; }
+      });
+      p.style.letterSpacing = melhor + 'em';
+    });
+  }
+
+  var largura = 0, quadro;
+  function aoRedimensionar() {
+    if (innerWidth === largura) return;
+    largura = innerWidth;
+    cancelAnimationFrame(quadro);
+    quadro = requestAnimationFrame(ajustarTexto);
+  }
+  addEventListener('resize', aoRedimensionar);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(aoRedimensionar);
 })();
