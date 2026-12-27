@@ -96,7 +96,7 @@
       recado.textContent = '';
       janela.showModal();
       if (!arte) {
-        fetch('fotos/story-maya.jpg').then(function (r) {
+        fetch('fotos/story-maya.jpg?v=2').then(function (r) {
           if (!r.ok) throw r.status;
           return r.blob();
         }).then(function (dados) {
@@ -108,26 +108,21 @@
   document.getElementById('fechar-partilha').addEventListener('click', function () { janela.close(); });
   janela.addEventListener('click', function (e) { if (e.target === janela) janela.close(); });
 
-  // Story: o celular abre a lista de apps já com a imagem. O link vai copiado,
-  // porque no Instagram ele só fica clicável pela figurinha "Link".
+  // Story: a chave Pix já está escrita na arte, então basta a imagem
   document.getElementById('postar-story').addEventListener('click', function () {
-    var copia = copiarTexto(link).then(function () { return true; }, function () { return false; });
     var celular = matchMedia('(pointer: coarse)').matches;
-    var abre = celular && arte && navigator.canShare && navigator.canShare({ files: [arte] });
-    if (abre) {
+    if (celular && arte && navigator.canShare && navigator.canShare({ files: [arte] })) {
+      recado.textContent = 'Escolha o Instagram e depois Stories.';
       navigator.share({ files: [arte] }).catch(function (e) { if (e.name !== 'AbortError') baixar(); });
     } else {
       baixar();
     }
-    copia.then(function (ok) {
-      recado.textContent = (abre ? 'Escolha o Instagram e depois Stories. ' : 'Imagem baixada! Poste no seu story. ') +
-        (ok ? 'O link já está copiado: cole na figurinha Link.' : 'Na figurinha Link, use: ' + link);
-    });
   });
 
   function baixar() {
+    recado.textContent = 'Imagem baixada! Agora é só postar no seu story.';
     var a = document.createElement('a');
-    a.href = 'fotos/story-maya.jpg';
+    a.href = 'fotos/story-maya.jpg?v=2';
     a.download = 'story-maya.jpg';
     a.click();
   }
