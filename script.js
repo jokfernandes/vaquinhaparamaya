@@ -98,6 +98,20 @@
     });
   });
 
+  // "Quero ajudar" leva até o botão de copiar já visível. Se a tela for alta,
+  // mostra a plaquinha desde o título; se for baixa, prioriza QR code e botão.
+  var titulo = document.getElementById('titulo-ajudar');
+  document.querySelectorAll('a[href="#ajudar"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var doTitulo = titulo.getBoundingClientRect().top - 24;
+      var ateBotao = botao.getBoundingClientRect().bottom + 24 - innerHeight;
+      scrollBy({ top: Math.max(doTitulo, ateBotao) });
+      titulo.focus({ preventScroll: true });
+      history.replaceState(null, '', '#ajudar');
+    });
+  });
+
   // Botão fixo no celular: some no topo e quando o Pix está na tela
   var fixo = document.getElementById('fixo');
   if ('IntersectionObserver' in window) {
