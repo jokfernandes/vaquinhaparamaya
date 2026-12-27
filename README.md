@@ -3,5 +3,5 @@
 Site estático, publicado pelo GitHub Pages: https://jokfernandes.github.io/vaquinhaparamaya/
 
 - **Textos e fotos:** `index.html` (fotos na pasta `fotos/`)
-- **Chave Pix:** em `index.html`, atributos `data-chave` e `data-titular`
-- **Antes de divulgar:** tirar a linha `noindex` do `index.html`
+- **Valor arrecadado:** atributos `data-arrecadado` e `data-atualizado` do `<main>`, em `index.html`
+- **Código Pix:** em `index.html` (`id="chave"`) e no QR code `qr-pix.svg`. Os dois precisam mudar juntos

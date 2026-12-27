@@ -5,56 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vaquinha para a Maya</title>
 <meta name="description" content="A Maya está internada e precisa de uma cirurgia para retirar um tumor. Venha conhecer a história dela e ajudar com um Pix.">
-<!-- Tirar esta linha quando textos, fotos e chave Pix estiverem prontos -->
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#fbf8f2">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Vamos ajudar a Maya a voltar para casa?">
 <meta property="og:description" content="A Maya está internada e precisa de uma cirurgia para retirar um tumor. Venha conhecer a história dela e ajudar com um Pix.">
+<meta property="og:image" content="https://jokfernandes.github.io/vaquinhaparamaya/fotos/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maya, uma cachorrinha branca de pelo cacheado, com um lenço rosa no pescoço">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://jokfernandes.github.io/vaquinhaparamaya/">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/baloo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
-<svg width="0" height="0" hidden aria-hidden="true"><symbol id="pata" viewBox="0 0 32 32"><ellipse cx="6.500" cy="15" rx="3" ry="4"/><ellipse cx="12.300" cy="8.500" rx="3.100" ry="4.200"/><ellipse cx="19.700" cy="8.500" rx="3.100" ry="4.200"/><ellipse cx="25.500" cy="15" rx="3" ry="4"/><path d="M16 15.500c-4.500 0-8 4.500-8 8 0 2.500 1.900 3.800 4 3.800 1.600 0 2.500-.7 4-.7s2.400.7 4 .7c2.100 0 4-1.300 4-3.800 0-3.500-3.500-8-8-8z"/></symbol></svg>
-
-<main>
+<!--
+  VALOR ARRECADADO: mudar só os números abaixo. As duas barras da página se atualizam sozinhas.
+  data-arrecadado e data-meta em reais, sem ponto de milhar (ex.: 1250.50). data-atualizado: ano-mês-dia.
+-->
+<main id="vaquinha" data-arrecadado="0" data-meta="3500" data-atualizado="2026-12-26">
   <header class="abertura">
     <div>
       <h1>Vamos ajudar a Maya a voltar para casa?</h1>
-      <p class="resumo">Essa cachorrinha está internada e precisa de uma cirurgia para retirar um tumor. Qualquer valor já é um carinho enorme.</p>
+      <p class="resumo">Ela está internada e precisa de uma cirurgia para retirar um tumor. Qualquer valor já é um carinho enorme.</p>
+      <div class="meta " data-meta>
+        <p class="meta-valores"><strong data-arrecadado>R$ 0</strong> <span>de <span data-total>R$ 3.500</span></span></p>
+        <div class="trilho" role="progressbar" aria-label="Quanto já arrecadamos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="meta-nota" data-nota></p>
+      </div>
       <a class="botao" href="#ajudar">Quero ajudar a Maya</a>
     </div>
-    <!-- FOTO 1: trocar a div "vazio" por <img src="fotos/maya-1.jpg" alt="..." width="" height=""> -->
     <figure class="foto">
-      <div class="vazio"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#pata"/></svg><span>A foto da Maya chega em breve</span></div>
+      <img src="fotos/maya.jpg" width="1000" height="1150" alt="Maya sentada na varanda, de perfil, lambendo o focinho, com um lenço rosa no pescoço" fetchpriority="high">
     </figure>
   </header>
 
-  <!-- TEXTOS: trocar cada <p class="falta"> pelo texto final em <p> -->
   <article>
     <h2>Conheça a Maya</h2>
-    <p class="falta">Logo mais a gente te apresenta o jeitinho dela por aqui.</p>
-
-    <h2>O que aconteceu com ela</h2>
-    <p class="falta">Estamos escrevendo essa parte com calma, para contar tudo direitinho.</p>
-
-    <!-- FOTOS 2 e 3. Legenda opcional: <figcaption>...</figcaption> depois da imagem -->
-    <div class="par">
-      <figure class="foto"><div class="vazio alta"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#pata"/></svg><span>Foto em breve</span></div></figure>
-      <figure class="foto"><div class="vazio "><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#pata"/></svg><span>Foto em breve</span></div></figure>
+    <p>A Maya tem 11 anos e precisa de ajuda. Quando tinha cerca de 5 anos, precisou passar por uma cirurgia para retirar um tumor mamário, junto com a castração. Esse tumor cresceu porque o antigo dono, infelizmente, dava doses de anticoncepcional injetável a ela.</p>
+    <div class="destaques">
+      <p class="destaque"><strong>11 anos</strong> é a idade da Maya hoje</p>
+      <p class="destaque"><strong>5 anos</strong> era mais ou menos a idade dela na primeira cirurgia</p>
     </div>
 
-    <h2>Como ela está agora</h2>
-    <p class="falta">A Maya está internada, esperando a cirurgia. As próximas notícias vão aparecer aqui.</p>
-  </article>
+    <h2>O que aconteceu com ela</h2>
+    <p>Agora, os tumores voltaram. Fizemos exames e, até então, tudo estava controlado. Mas no começo de dezembro a Maya começou a dar sinais de que algo não ia bem, perdeu o apetite, deixou de ir passear e de interagir como antes. No fim de semana do dia 24/12/2026, o nódulo estourou e ela sangrou bastante.</p>
+    <p class="destaque data"><strong>24/12/2026</strong> o nódulo estourou e a Maya sangrou bastante</p>
+    <figure class="foto ferida">
+      <img src="fotos/tumor.jpg" width="1200" height="675" loading="lazy" alt="Barriga da Maya com o nódulo inchado e a pele arroxeada">
+      <figcaption>O nódulo que precisa ser retirado.</figcaption>
+    </figure>
 
-  <!-- FOTO 4 -->
-  <figure class="foto larga">
-    <div class="vazio deitada"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#pata"/></svg><span>Foto em breve</span></div>
-  </figure>
+    <h2>Como ela está agora</h2>
+    <p>Corremos para uma clínica em Caxias do Sul, onde ela foi internada e está recebendo soro, fazendo exames, curativos e limpeza da ferida. A veterinária já confirmou que será necessária a retirada desse nódulo, só estamos aguardando os resultados dos exames para seguir com a cirurgia.</p>
+    <div class="par">
+      <figure class="foto">
+        <img src="fotos/internada.jpg" width="738" height="1316" loading="lazy" alt="Maya deitada na clínica, olhando para cima, com o acesso do soro preso na pata por uma faixa rosa">
+        <figcaption>Internada, recebendo soro.</figcaption>
+      </figure>
+      <figure class="foto">
+        <img src="fotos/curativo.jpg" width="474" height="740" loading="lazy" alt="Maya deitada, com uma faixa rosa de patinhas em volta do corpo">
+        <figcaption>Com o curativo da ferida.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Por que criamos a vaquinha</h2>
+    <p>O custo total dos procedimentos ficou em R$ 3.500,00. Por isso, criamos esta vaquinha para pedir a ajuda de quem puder. Cada contribuição, do tamanho que for, nos ajuda a dar à Maya a chance de continuar conosco por mais tempo. 🤍</p>
+    <p class="destaque valor"><strong>R$ 3.500,00</strong> é a nossa meta para cuidar da Maya</p>
+  </article>
 </main>
 
 <section class="ajudar" id="ajudar" aria-labelledby="titulo-ajudar">
@@ -63,19 +83,30 @@
     <path class="costura" d="M-20 20Q600 140 1220 20"/>
   </svg>
 
-  <!-- CHAVE PIX: preencher data-chave e data-titular. Vazio, o botão fica desligado. -->
-  <div class="plaquinha" id="pix" data-chave="" data-titular="">
+  <div class="plaquinha" id="pix">
     <span class="argola" aria-hidden="true"></span>
     <h2 id="titulo-ajudar">Ajude a Maya com um Pix</h2>
-    <p>Copie a chave e cole no aplicativo do seu banco. O valor é você quem escolhe.</p>
-    <p class="chave" id="chave">A chave Pix chega em breve</p>
-    <p class="titular" id="titular" hidden></p>
-    <button class="botao" type="button" id="copiar" disabled>Copiar chave Pix</button>
+      <div class="meta na-placa" data-meta>
+        <p class="meta-valores"><strong data-arrecadado>R$ 0</strong> <span>de <span data-total>R$ 3.500</span></span></p>
+        <div class="trilho" role="progressbar" aria-label="Quanto já arrecadamos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="meta-nota" data-nota></p>
+      </div>
+    <div class="qr">
+      <img src="qr-pix.svg" width="200" height="200" alt="QR code do Pix para ajudar a Maya">
+      <p>Aponte a câmera do app do seu banco ou copie o código:</p>
+    </div>
+    <p class="chave" id="chave" aria-label="Código Pix Copia e Cola">00020126960014br.gov.bcb.pix0136980872a5-5064-4eed-ac91-dd9de4de32ae0234Cofrinho de NAYANA DE GOIS RIBEIRO5204000053039865802BR5922NAYANA DE GOIS RIBEIRO6015Bento Goncalves61089570059862270523COFRVjIwMU5BN1MwMDAwMEg6304D75B</p>
+    <button class="botao" type="button" id="copiar">Copiar código Pix</button>
     <p class="aviso" id="aviso" role="status"></p>
+    <ol class="passos">
+      <li>Abra o app do seu banco e escolha <b>Pix Copia e Cola</b>.</li>
+      <li>Cole o código e coloque o valor que quiser.</li>
+      <li>Confira se aparece o nome <b>Nayana de Gois Ribeiro</b> e confirme.</li>
+    </ol>
   </div>
 
-  <p class="obrigado">Não pode doar agora? Tudo bem! Mandar esta página para alguém também ajuda muito. Obrigado de coração.</p>
+  <p class="obrigado">O dinheiro vai para o cofrinho da vaquinha no PicPay. Não pode doar agora? Tudo bem! Mandar esta página para alguém também ajuda muito. Obrigado de coração.</p>
 </section>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
